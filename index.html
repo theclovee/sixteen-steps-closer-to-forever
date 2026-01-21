@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 16th Mensive</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #fff5f5; color: #4a4a4a;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center; padding: 20px;
+        }
+
+        /* Bagian 1: Pembuka */
+        .pembuka {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('foto-utama.jpg'); /* GANTI DENGAN NAMA FOTO BAGINDA */
+            background-size: cover; background-position: center;
+            color: white;
+        }
+        
+        .pembuka h1 { font-size: 3rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+        /* Tombol Musik */
+        .btn-musik {
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #d63384;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.4);
+            transition: 0.3s;
+        }
+        .btn-musik:hover { transform: scale(1.1); background-color: #b82a6f; }
+
+        /* Bagian 2: Pesan Utama */
+        .pesan-utama { background-color: white; max-width: 800px; margin: 0 auto; line-height: 1.8; }
+        .pesan-utama h2 { color: #d63384; }
+        .long-text { font-size: 1.1rem; text-align: justify; padding: 0 20px; }
+
+        /* Bagian 3: Penutup */
+        .penutup { background-color: #ffe3e3; }
+        .foto-kecil {
+            width: 250px; height: 250px; border-radius: 50%;
+            object-fit: cover; border: 5px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px;
+        }
+
+        .fade-in { animation: fadeIn 2s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <audio id="laguKenangan" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+        Browser Baginda tidak mendukung elemen audio.
+    </audio>
+
+    <section class="pembuka">
+        <div class="fade-in">
+            <h1>Happy 16th Mensive!</h1>
+            <p>Klik tombol di bawah untuk memulai kenangan kita</p>
+            <button class="btn-musik" onclick="togglePlay()">🎵 Putar Musik</button>
+        </div>
+    </section>
+
+    <section class="pesan-utama">
+        <h2>Untukmu, Sayangku</h2>
+        <div class="long-text">
+            <p>
+                Baginda Raja ingin menyampaikan bahwa... <br><br>
+                (Tulis pesan panjang Baginda di sini. Ceritakan betapa berartinya 16 bulan ini.)
+            </p>
+        </div>
+    </section>
+
+    <section class="penutup">
+        <img src="foto-penutup.jpg" alt="Foto Kita" class="foto-kecil"> <h3>Sampai bertemu di bulan-bulan berikutnya!</h3>
+        <p>Aku mencintaimu lebih dari kemarin.</p>
+        <footer style="margin-top: 30px; font-size: 0.8rem; color: #888;">Dibuat dengan cinta oleh Baginda Raja</footer>
+    </section>
+
+    <script>
+        var lagu = document.getElementById("laguKenangan");
+        var btn = document.querySelector(".btn-musik");
+
+        function togglePlay() {
+            if (lagu.paused) {
+                lagu.play();
+                btn.innerHTML = "⏸ Berhenti Musik";
+            } else {
+                lagu.pause();
+                btn.innerHTML = "🎵 Putar Musik";
+            }
+        }
+    </script>
+
+</body>
+</html>
